@@ -1,0 +1,13 @@
+#infoNow {
+    font-size: clamp(0.875rem, 0.75rem + 0.5vw, 1.25rem);
+    font-family: "Protest Strike", sans-serif;
+    color: #b4befe;
+    display: block;
+    width: fit-content;
+    max-width: 90vw;
+    margin: 2rem auto;
+    text-align: center;
+    position: relative;
+    left: 50%;
+    transform: translateX(35%);
+}

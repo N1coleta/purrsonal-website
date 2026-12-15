@@ -15,7 +15,16 @@
   font-weight: 400;
   font-style: bold;
 }
-
+.nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between; 
+    align-items: center;       
+    grid-area: header; 
+    width: 100%;          
+    margin-top: 2rem;
+    gap: 1rem;                 
+}
 @font-face {
   font-family: 'AngerisPixel';
   src: url('fonts/AngerisPixel-Regular.ttf') format('truetype');
@@ -27,6 +36,30 @@
 @font-face {
     font-family: 'Vintage';
     src: url('fonts/VintageGoods.ttf') format('truetype');
+}
+.container div.title {
+    margin-top: 0;       
+    text-align: center;
+    font-family: 'AngerisPixel', sans-serif;
+    color: #7b6fb4;
+    font-size: clamp(2rem, 2rem + 2vw, 5.5rem);
+    white-space: nowrap;
+    flex: 2;             
+}
+
+.navItem {
+    margin-top: 0;       
+    text-align: center;
+    font-family: 'Press Start 2P', cursive;
+    color: #7b6fb4;
+    font-size: 1.2rem;
+    white-space: nowrap;
+    
+    flex: 1;                    /* Each takes up 1 share of the remaining space */
+}
+.navItem:hover {
+  color: #8839ef; 
+  text-decoration:underline;
 }
 .berkshire-swash-regular {
   font-family: "Berkshire Swash", serif;
@@ -224,14 +257,6 @@ html, body {
   font-size: 2.5rem;
   color: rgb(201, 197, 209);
 }
-.container div.title{
-  margin-top: 3rem;
-  grid-area: header;
-  text-align: center;
-  font-family: 'AngerisPixel', sans-serif;
-  color: #7b6fb4  ;
-  font-size: clamp(2rem, 2rem + 2vw, 5.5rem);
-}
 
 .song {
   grid-area: song;
@@ -415,6 +440,24 @@ button.expand:hover .expand-icon.option-right {
   text-shadow: 0px 4px 12px rgb(119, 49, 212);
 }
 @media (max-width: 1050px) {
+  .nav {
+    flex-wrap: wrap;        
+    justify-content: center;
+    gap: 0.8rem 1.5rem;   
+  }
+
+  .container div.title {
+    font-size: clamp(2rem, 8vw, 3.5rem); 
+    flex: 100%;                          
+    order: 1;                            
+  }
+
+  .navItem {
+    margin-top: 1rem;
+    font-size: 1.1rem;                   
+    flex: auto;                          
+    order: 2;                            
+  }
   .container {
     display: flex;
     flex-direction: column;

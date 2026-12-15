@@ -204,10 +204,10 @@ rightButton?.addEventListener("click", (e) => {
   e.stopPropagation(); 
 });
 leftButton.addEventListener('click', function(e){
-    window.location.href="https://mihail-sebiastian.github.io/";
+    window.location.href="https://nerds.monster/niki/prev";
 });
 rightButton.addEventListener('click', function(e){
-    window.location.href="https://www.razv.xyz/";
+    window.location.href="https://nerds.monster/niki/next";
 });
 let previousScale = window.visualViewport.scale;
 setUpRectangle();
@@ -230,3 +230,14 @@ document.querySelector('.quote').onmousemove = (e) => {
 	e.target.style.setProperty('--y', `${ y }px`)
 	
 }
+//for extra pages
+const sayHiButton = document.querySelector('#hi');
+sayHiButton.addEventListener('click', () => {
+    window.location.href = 'hi/index.html';
+});
+const now = document.querySelector('#nowPage');
+now.addEventListener('click', () => {
+    console.log("clicked");
+    window.location.href = 'now/index.html';
+});
+
