@@ -113,10 +113,10 @@ async function loadNav() {
 }
 
 function onVisibilityChange() {
-  if (document.visibilityState != 'visible') {
-      document.getElementById("pageTitle").innerHTML="NOOO,come back :<"
-     //console.log("user is focused on the page")
-     console.log("user left the page")
+  if (document.visibilityState !== 'visible') {
+    document.title = "Come back :<";
+  } else {
+    document.title = "I like cats";
   }
 }
 
@@ -125,4 +125,3 @@ document.addEventListener('visibilitychange', onVisibilityChange);
 loadColors();
 wireWebringButtons();
 loadNav();
-onVisibilityChange();
