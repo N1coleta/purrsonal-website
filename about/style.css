@@ -8,8 +8,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Protest+Strike&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Protest+Strike&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Berkshire+Swash&family=Protest+Strike&display=swap');
-body {
-  background-color: #21222d;
+:root{
+  --about-me:#7b6fb4;
+  --hover-re:#8839ef;
+  --info:#b4befe;
 }
 #site-nav {
   grid-column: 1 / -1;
@@ -67,37 +69,11 @@ body {
     font-family: 'Vintage';
     src: url('../fonts/VintageGoods.ttf') format('truetype');
 }
-.container div.title {
-    margin-top: 0;       
-    text-align: center;
-    font-family: 'AngerisPixel', sans-serif;
-    color: #7b6fb4;
-    font-size: clamp(2rem, 2rem + 2vw, 5.5rem);
-    white-space: nowrap;
-    flex: 2;             
-}
-
-.navItem {
-    margin-top: 0;       
-    text-align: center;
-    font-family: 'Press Start 2P', cursive;
-    color: #7b6fb4;
-    font-size: 1.2rem;
-    white-space: nowrap;
-    
-    flex: 1;                    /* Each takes up 1 share of the remaining space */
-}
-.navItem:hover {
-  color: #8839ef; 
-  text-decoration:underline;
-}
 .berkshire-swash-regular {
   font-family: "Berkshire Swash", serif;
   font-weight: 400;
   font-style: normal;
 }
-
-
 .chango-regular {
   font-family: "Chango", sans-serif;
   font-weight: 400;
@@ -126,17 +102,12 @@ body {
     "ELSH" 0,
     "ELXP" 0;
 }
-
-
 .page-wrapper {
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
   min-height: 100vh;
-}
-::-moz-selection { 
-  background: rgb(136, 57, 239);
 }
 
 html, body {
@@ -206,13 +177,13 @@ html, body {
 
 }
 .aboutMe{
-  color: #7b6fb4;
+  color: var(--about-me);
   font-size: clamp(1.8rem, 1rem + 2vw, 1.5rem);
   font-family: 'Press Start 2P', cursive;
 }
 .text h1{
   align-self: flex-start;
-  color: #7b6fb4;
+  color: var(--about-me);
   font-size: clamp(0.6rem, 1rem + 2vw, 1.2rem);
   font-family: 'Press Start 2P', cursive;
 }
@@ -222,7 +193,7 @@ html, body {
     min-height: 12rem;
     max-height: 25rem;
     overflow-y: auto;
-    scrollbar-color: rgb(177, 123, 207) #45475a;
+    scrollbar-color: #7f849c #1e1e2e;
 
 
     background-color: rgba(46, 35, 194, 0.113);
@@ -252,13 +223,13 @@ html, body {
   text-align: left;
   font-size: clamp(0.875rem, 0.75rem + 0.5vw, 1.25rem);
   font-family: "Protest Strike", sans-serif;
-  color:#b4befe
+  color:#a3a3a3
 }
 #music a{
-  color:#7049a5
+  color:#cdcdcd
 }
 #music a:hover {
-  color: #563e63; 
+  color: #777777; 
   text-decoration: underline;
 }
 #StarWars{
@@ -273,7 +244,7 @@ html, body {
   min-height: 6rem;
   max-height: 12rem;
   object-fit: fill;
-  background: url('../symbols/starBackround.jpg');
+  background: url('../symbols/bkgPurple.jpg');
   border-radius: 25px;
   align-items: center;
   align-content: center;
@@ -305,7 +276,7 @@ html, body {
 }
 
 .rectangle:hover {
-  filter: drop-shadow(0 10px 22px rgb(136, 57, 239)); 
+  filter: drop-shadow(0 10px 22px var(--hover-re)); 
 }
 #gallery{
     
@@ -317,7 +288,7 @@ html, body {
 #info{
   font-size: clamp(0.875rem, 0.75rem + 0.5vw, 1.25rem);
   font-family: "Protest Strike", sans-serif;
-  color:#b4befe
+  color:var(--info)
 }
 #CNITV{
   color: #475a46;
@@ -382,93 +353,6 @@ html, body {
 @keyframes blink-caret {
   from, to { border-color: transparent; }
 }
-/*more code from the internet*/
-button.expand {
-  --button-height: clamp(40px, 6vh, 60px);
-  min-height: var(--button-height);
-  height: auto; 
-  width: auto;
-  max-width: 100%;
-  overflow: hidden;
-  outline: none;
-  background-color: rgb(57, 47, 105);
-  border-radius: 8px;
-  
-  padding: clamp(8px, 1.5vh, 14px) clamp(16px, 3vh, 32px);
-  border: none;
-  color: #b7bdf8;
-  font-family: "chango-regular";
-  cursor: pointer;
-
-  position: relative;
-  transform: none;
-  margin: 0 auto;
-
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: padding 0.3s ease, background-color 0.2s ease;
-}
-.expand-icon {
-  --icon-size: 4vw;
-  position: absolute;
-  top: 0;
-  height: var(--button-height);
-  width: var(--button-height);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  transition: transform 0.3s, background-color 0.2s;
-}
-
-.expand-icon > svg {
-  height: var(--icon-size);
-  width: var(--icon-size);
-  transition: transform 0.2s;
-}
-
-.expand-icon:hover {
-  background-color: rgb(84, 68, 161);
-}
-
-.expand-icon:hover > svg {
-  transform: scale(1.2);
-}
-
-.expand-icon.option-left {
-  left: 0;
-  border-right: 1px solid #838383;
-  transform: translateX(calc(-1 * var(--button-height) - 1px));
-}
-
-.expand-icon.option-right {
-  right: 0;
-  border-left: 1px solid #838383;
-  transform: translateX(calc(var(--button-height) + 1px));
-}
-
-button.expand:hover,
-button.expand.loading {
-  padding-left: calc(25px + var(--button-height));
-  padding-right: calc(25px + var(--button-height));
-}
-
-button.expand:hover .expand-icon.option-left,
-button.expand:hover .expand-icon.option-right {
-  transform: translateX(0);
-  transition: transform 0.3s 0.05s;
-}
-
-.button-text{
-  font-size: clamp(12px, 2.2vh, 18px);
-  font-family: "Bitcount Single", system-ui;
-  white-space: normal;
-  text-align: center;
-}
-.button-text:hover {
-  text-shadow: 0px 4px 12px rgb(119, 49, 212);
-}
 @media (max-width: 1050px) {
   .nav {
     flex-wrap: wrap;        
@@ -531,7 +415,7 @@ button.expand:hover .expand-icon.option-right {
   box-sizing: border-box;
   
   color: rgb(177, 162, 208);
-  background: url('../symbols/starBackround.jpg');
+  background: url('../symbols/bkgPurple.jpg');
   border-radius: 25px;
   padding: 1.5rem;
 }
@@ -546,11 +430,11 @@ button.expand:hover .expand-icon.option-right {
   height: calc(100% + var(--border-width) * 2);
   background: linear-gradient(
     60deg,
-  hsl(231deg, 97%, 72%),
-    hsl(269, 42%, 31%),
+    hsl(0, 3%, 20%),
+    hsl(270, 5%, 29%),
     hsl(278, 18%, 18%),
-    hsl(266deg, 85%, 58%),
-    hsl(231, 37%, 21%)
+    hsl(262, 5%, 47%),
+    hsl(210, 6%, 7%)
   );
   background-size: 300% 300%;
   background-position: 0 50%;

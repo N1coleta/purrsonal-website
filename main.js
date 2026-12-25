@@ -1,7 +1,63 @@
+
+var r = document.querySelector(':root');
 function rootUrl(relativePath) {
   return new URL(relativePath, import.meta.url).href;
 }
+ function setTheme(name){
+  localStorage.setItem('theme', name);
+  document.dispatchEvent(new CustomEvent('themechange', { detail: name }));
+}
+function modifyColor(color,newVal){
+  r.style.setProperty(color, newVal);
+  localStorage.setItem(color, newVal);
+}
+function changeAllColors(bgColor,titleColor ,titleHover,btnTextHover,btnHover,btn,btnText){
+  modifyColor('--main-bg-color',bgColor);
+  modifyColor('--title--color',titleColor);
+  modifyColor('--title--hover-color',titleHover);
 
+  modifyColor('--button-text-hover',btnTextHover);
+  modifyColor('--button-hover-color',btnHover);
+  modifyColor('--button-color',btn);
+  modifyColor('--button-text-color',btnText);
+
+}
+
+function changeColors(){
+  const pinkButton = document.querySelector("#Pink");
+  pinkButton?.addEventListener("click", () => {
+    changeAllColors('#8f3b7b','#ea76cb','#e63eb9','#e63eb9','#e63eb9','#f5bde6','#5b6078');
+    setTheme('pink');
+  });
+
+  const purpleButton = document.querySelector("#Purple");
+  purpleButton?.addEventListener("click", () => {
+    changeAllColors('#21222d','#7b6fb4','#8839ef','#7731d4','#5444a1','#392f69','#b7bdf8')
+    setTheme('purple');
+  });
+
+  const blueButton = document.querySelector("#Blue");
+  blueButton?.addEventListener("click", () => {
+    changeAllColors('#4A597E','#209fb5','#8caaee','#85c1dc','#7dc4e4','#91d7e3','#494d64');
+    setTheme('blue');
+  });
+
+  const blackButton = document.querySelector("#Black");
+  blackButton?.addEventListener("click", () => {
+    changeAllColors('#303446','#181926','#11111b','#51576d','#585b70','#51576d','#11111b');
+    setTheme('black');
+  });
+}
+const savedVars = ['--main-bg-color', '--title--color', '--title--hover-color','--button-text-hover','--button-hover-color','--button-color'];
+
+function loadColors(){
+  for (const name of savedVars) {
+    const saved = localStorage.getItem(name);
+    if (saved) {
+      r.style.setProperty(name, saved);
+    }
+  }
+}
 function wireNavigation() {
   const aboutButton = document.querySelector("#about");
   aboutButton?.addEventListener("click", () => {
@@ -53,10 +109,10 @@ async function loadNav() {
   }
   wireNavigation();
   wireWebringButtons();
-
+  changeColors();
 }
 
 
-  
+loadColors();
 wireWebringButtons();
 loadNav();

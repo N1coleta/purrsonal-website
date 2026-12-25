@@ -207,3 +207,81 @@ document.querySelector('.quote').onmousemove = (e) => {
 	e.target.style.setProperty('--y', `${ y }px`)
 	
 }
+//change color
+var r = document.querySelector(':root');
+
+function modifyColor(color,newVal){
+  r.style.setProperty(color, newVal);
+  localStorage.setItem(color, newVal);
+}
+function changeQuote(quoteCrt,author){
+    document.getElementById("quote").innerHTML=quoteCrt;
+    document.getElementById("person").innerHTML=author;
+}
+
+const quoteBackgrounds = {
+    purple: 'bkgPurple.jpg',
+    pink: 'bkgPink.jpg',
+    blue: 'bkgBlue.jpg',
+    black: 'bkgBlack.jpg'
+};
+function changeQuoteBackground(theme){
+    const file = quoteBackgrounds[theme] ?? quoteBackgrounds.purple;
+    const url = new URL(`../symbols/${file}`, import.meta.url).href;
+    const quote = document.querySelector('.quote');
+    quote.style.backgroundImage = `url("${url}")`;
+
+    if(theme === 'black'){
+        quote.style.backgroundSize = 'cover';
+        quote.style.backgroundPosition = 'bottom';
+    }else{
+        quote.style.backgroundSize = 'auto';
+        quote.style.backgroundPosition = 'top left';
+    }
+}
+
+const playlists = {
+    purple: 'https://open.spotify.com/embed/album/79dL7FLiJFOO0EoehUHQBv?utm_source=generator&si=abc334938e364abb',
+    pink:'https://open.spotify.com/embed/album/0Vcu9I1RkUF1VYSVeYwLhR?utm_source=generator&si=5fb0c287f4414694',
+    blue: 'https://open.spotify.com/embed/album/3WZZF72ihlKPZBS4zSsNHl?utm_source=generator&si=500e1fc3b4054021',
+    black: 'https://open.spotify.com/embed/album/0vi5ePiEHrGZJF7QhnDW2z?utm_source=generator&theme=0&si=da11e4b0bfd940da' 
+};
+
+function changePlaylist(theme){
+    const srcCrt = playlists[theme] ?? playlists.purple;
+    const song = document.querySelector('.song');
+    song.src=srcCrt;
+}
+
+function applyTheme(theme){
+    changeQuoteBackground(theme);
+    changePlaylist(theme);
+    if(theme === 'pink'){
+        modifyColor('--about-me','#ea76cb');
+        modifyColor('--hover-re','#ea76cb');
+        modifyColor('--info','#efc6f5');
+        changeQuote("Je ne vais pas crash out"," <br> :)");
+    }else if(theme === 'blue'){
+        modifyColor('--about-me','#209fb5');
+        modifyColor('--hover-re','#1e66f5');
+        modifyColor('--info','#8cdfee');
+        changeQuote("bbbeeeeeeeee11111111111uijkluikouikjui"," <br>-my cat");
+    }else if(theme=='black'){
+        modifyColor('--about-me','#4c4f69');
+        modifyColor('--hover-re','#000000');
+        modifyColor('--info','#cad3f5');
+        changeQuote("Life is soup ,but I am fork","<br>-me when math");
+    }else{
+        modifyColor('--about-me','#7b6fb4');
+        modifyColor('--hover-re','#8839ef');
+        modifyColor('--info','#b4befe');
+        changeQuote("I'm not making myself a website. Only posers make personal websites","-me before making this");
+    }
+}
+
+
+
+
+applyTheme(localStorage.getItem('theme') ?? 'purple'); 
+document.addEventListener('themechange', (e) => applyTheme(e.detail)); 
+
