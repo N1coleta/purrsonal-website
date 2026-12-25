@@ -48,7 +48,7 @@ function changeColors(){
     setTheme('black');
   });
 }
-const savedVars = ['--main-bg-color', '--title--color', '--title--hover-color','--button-text-hover','--button-hover-color','--button-color'];
+const savedVars = ['--main-bg-color', '--title--color', '--title--hover-color','--button-text-hover','--button-hover-color','--button-color','--button-text-color'];
 
 function loadColors(){
   for (const name of savedVars) {
