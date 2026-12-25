@@ -112,7 +112,17 @@ async function loadNav() {
   changeColors();
 }
 
+function onVisibilityChange() {
+  if (document.visibilityState != 'visible') {
+      document.getElementById("pageTitle").innerHTML="NOOO,come back :<"
+     //console.log("user is focused on the page")
+     //console.log("user left the page")
+  }
+}
+
+document.addEventListener('visibilitychange', onVisibilityChange);
 
 loadColors();
 wireWebringButtons();
 loadNav();
+onVisibilityChange();
