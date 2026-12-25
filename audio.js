@@ -1,5 +1,5 @@
-export const meows=[new Audio('./catMeows/meow0.mp3'),new Audio('./catMeows/meow1.mp3'),new Audio('./catMeows/meow2.mp3')
-    ,new Audio('./catMeows/meow3.mp3'),new Audio('./catMeows/meow4.mp3'),new Audio('./catMeows/meow5.mp3')
+export const meows=[new Audio(new URL('./catMeows/meow0.mp3', import.meta.url).href),new Audio(new URL('./catMeows/meow1.mp3', import.meta.url).href),new Audio(new URL('./catMeows/meow2.mp3', import.meta.url).href)
+    ,new Audio(new URL('./catMeows/meow3.mp3', import.meta.url).href),new Audio(new URL('./catMeows/meow4.mp3', import.meta.url).href),new Audio(new URL('./catMeows/meow5.mp3', import.meta.url).href)
 ];
 export const nrMeows=7;
 export function playMeow(idx){
