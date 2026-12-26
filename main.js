@@ -74,6 +74,10 @@ function wireNavigation() {
   now?.addEventListener("click", () => {
     window.location.href = rootUrl("./now/index.html");
   });
+  const sudoku = document.querySelector("#sudoku");
+  sudoku?.addEventListener("click", () => {
+    window.location.href = rootUrl("./sudoku/index.html");
+  });
 }
 
 function wireWebringButtons() {
